@@ -20,5 +20,7 @@ app.patch(
   tasksController.updateTaskByIDController
 );
 
+app.delete('/tasks/:id', tasksController.deleteTaskByIDController);
+
 app.use(errorHandler.validationErrorHandler, errorHandler.errorHandler);
 module.exports = app;

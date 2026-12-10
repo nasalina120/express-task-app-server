@@ -32,3 +32,12 @@ module.exports.updateTaskByIDController = (req, res, next) => {
   }
   next(createError(404, 'Task not found'));
 };
+
+module.exports.deleteTaskByIDController = (req, res, next) => {
+  const { id } = req.params;
+  const deleteTask = TasksDB.deleteTaskByID(id);
+  if (deleteTask) {
+    return res.status(204).send();
+  }
+  next(createError(404, 'Task not found'));
+};

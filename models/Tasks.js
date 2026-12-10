@@ -48,6 +48,11 @@ class TasksDB {
     }
     return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex];
   }
+
+  deleteTaskByID (id) {
+    const foundTaskIndex = this.tasks.findIndex(t => t.id === id);
+    return foundTaskIndex === -1 ? null : this.tasks.splice(foundTaskIndex, 1);
+  }
 }
 
 const tasksDBInstance = new TasksDB(tasksDB);
