@@ -11,7 +11,13 @@ app.get('/tasks/:id', tasksController.getTaskByIDController);
 app.post(
   '/tasks',
   validate.validateTaskOnCreate,
-  tasksController.createTasksController
+  tasksController.updateTaskByIDController
+);
+
+app.patch(
+  '/tasks/:id',
+  validate.validateTaskUpdate,
+  tasksController.updateTaskByIDController
 );
 
 app.use(errorHandler.validationErrorHandler, errorHandler.errorHandler);

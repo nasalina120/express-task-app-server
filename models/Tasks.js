@@ -38,6 +38,16 @@ class TasksDB {
     this.tasks.push({ ...newTask, id: uuidv4(), isDone: false });
     return this.tasks[this.tasks.length - 1];
   }
+  updateTaskByID (id, values) {
+    const foundTaskIndex = this.tasks.findIndex(t => t.id === id);
+    if (foundTaskIndex !== -1) {
+      this.tasks[foundTaskIndex] = {
+        ...this.tasks[foundTaskIndex],
+        ...values,
+      };
+    }
+    return foundTaskIndex === -1 ? null : this.tasks[foundTaskIndex];
+  }
 }
 
 const tasksDBInstance = new TasksDB(tasksDB);

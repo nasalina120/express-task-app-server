@@ -20,3 +20,15 @@ module.exports.getTaskByIDController = (req, res, next) => {
   }
   next(createError(404, 'Task not found'));
 };
+
+module.exports.updateTaskByIDController = (req, res, next) => {
+  const {
+    params: { id },
+    body,
+  } = req;
+  const updateTask = TasksDB.updateTaskByID(id, body);
+  if (updateTask) {
+    return res.status(200).send(updateTask);
+  }
+  next(createError(404, 'Task not found'));
+};
