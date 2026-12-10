@@ -29,6 +29,11 @@ class TasksDB {
   getTasks () {
     return this.tasks;
   }
+
+  createTasks (newTask) {
+    this.tasks.push({ ...newTask, id: uuidv4(), isDone: false });
+    return this.tasks[this.tasks.length - 1];
+  }
 }
 
 const tasksDBInstance = new TasksDB(tasksDB);
