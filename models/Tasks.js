@@ -30,6 +30,10 @@ class TasksDB {
     return this.tasks;
   }
 
+  getTaskByID (id) {
+    const foundIndex = this.tasks.findIndex(t => t.id === id);
+    return foundIndex === -1 ? null : this.tasks[foundIndex];
+  }
   createTasks (newTask) {
     this.tasks.push({ ...newTask, id: uuidv4(), isDone: false });
     return this.tasks[this.tasks.length - 1];

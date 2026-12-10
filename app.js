@@ -6,6 +6,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/tasks', tasksController.getTasksController);
+app.get('/tasks/:id', tasksController.getTaskByIDController);
 
 app.post(
   '/tasks',
