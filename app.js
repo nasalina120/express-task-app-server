@@ -11,7 +11,7 @@ app.get('/tasks/:id', tasksController.getTaskByIDController);
 app.post(
   '/tasks',
   validate.validateTaskOnCreate,
-  tasksController.updateTaskByIDController
+  tasksController.createTasksController
 );
 
 app.patch(
