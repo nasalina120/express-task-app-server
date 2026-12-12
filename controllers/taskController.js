@@ -8,8 +8,8 @@ module.exports.getTasksController = (req, res) => {
 
 module.exports.createTasksController = (req, res) => {
   const { body } = req;
-  const tasks = TasksDB.createTasks(body);
-  res.status(201).send(tasks);
+  const createdTask = TasksDB.createTasks(body);
+  res.status(201).send(createdTask);
 };
 
 module.exports.getTaskByIDController = (req, res, next) => {
